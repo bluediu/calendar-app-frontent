@@ -27,12 +27,10 @@ The calendar view provides a monthly layout of all scheduled events, allowing us
 ### Usage
 
 1. **Adding Events**:
-
    - Click on the "New Event" button to open the event form.
    - Fill in the event details and click "Save" to add the event to the calendar.
 
 2. **Viewing Events**:
-
    - Events are displayed on the calendar based on their start date and time.
    - Hover over or click on an event to see more details.
 
@@ -61,6 +59,43 @@ To set up the application locally:
    ```bash
    npm start
    ```
+
+> Docker configs
+
+## Commands
+
+**Dev** (hot-reload):
+
+```bash
+docker compose -f docker-compose.yml --profile <dev:prod> up --build --watch
+```
+
+**Production:**
+
+```bash
+docker compose -f docker-compose.prod.yml up --build -d
+```
+
+**Images:**
+
+```bash
+docker build --target prod -t calendar-backend:prod .
+docker run -d --env-file .env -p 8080:8080 calendar-backend:prod
+```
+
+## Images
+
+**Create a DEV image** (hot-reload):
+
+```bash
+docker build --target dev -t calendar-fronted:<tag> .
+```
+
+**Create a PROD image**:
+
+```bash
+docker build --target prod -t calendar-fronted:<tag> .
+```
 
 ### Contributions
 

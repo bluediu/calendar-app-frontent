@@ -1,0 +1,12 @@
+services:
+  api:
+    image: jrivas01/calendar-app:1.0.0
+    build:
+      context: .
+      target: prod
+      dockerfile: Dockerfile
+    env_file: .env
+    container_name: calendar-app
+    ports:
+      - '${PORT:-3000}:${PORT:-3000}'
+    restart: unless-stopped
